@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daniel – Software Developer, CV</title>
+  <meta name="description" content="Interactive CV: bachelor, master and work experience in software development.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>Daniel</h1>
+    <p class="tagline">Software developer. Computer science at AAU (BSc) and ITU (MSc, in progress), working with backend systems in the energy sector.</p>
+    <p class="links" id="links"></p>
+  </header>
+
+  <div id="timelineHost" class="visuals timeline-host"></div>
+
+  <main>
+    <div class="tabs" role="tablist" aria-label="CV sections">
+      <button role="tab" id="tab-work" aria-controls="panel" data-tab="work">Work</button>
+      <button role="tab" id="tab-master" aria-controls="panel" data-tab="master">Master</button>
+      <button role="tab" id="tab-bachelor" aria-controls="panel" data-tab="bachelor">Bachelor</button>
+      <button role="tab" id="tab-personal" aria-controls="panel" data-tab="personal">Personal</button>
+    </div>
+
+    <p class="filter-bar" id="filterBar" hidden>
+      Showing items tagged <strong id="activeTag"></strong>
+      <button id="clearFilter" type="button">Clear</button>
+    </p>
+
+    <section id="panel" role="tabpanel" tabindex="0"></section>
+  </main>
+
+  <div id="visuals" class="visuals"></div>
+  <script src="diagrams.js"></script>
+  <script src="erd.js"></script>
+  <script src="timeseries.js"></script>
+  <script src="threadlab.js"></script>
+  <script src="neuralnet.js"></script>
+  <script src="ganlab_core.js"></script>
+  <script src="imagelab.js"></script>
+  <script src="textlab_core.js"></script>
+  <script src="textlab.js"></script>
+  <script src="timeline.js"></script>
+  <script src="apidemo.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
