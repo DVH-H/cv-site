@@ -192,6 +192,13 @@ const content = {
           { title: "Camping", text: "Camping.", tags: ["Outdoors"] },
           { title: "Gaming", text: "Gaming, and building small games, such as Santa Catcher on the Master tab.", tags: ["Games"] }
         ]
+      },
+      {
+        title: "Say hello",
+        open: true,
+        items: [
+          { title: "Coffee?", text: "I am better in person than on paper. If I sound interesting, invite me for a coffee.", link: { label: "Message me on LinkedIn", url: "https://www.linkedin.com/in/dvh-h/" }, tags: [] }
+        ]
       }
     ]
   },
