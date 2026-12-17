@@ -6,7 +6,7 @@ const profileLinks = [
 
 // Parent tags and the tags under them. Picking a parent shows every card that has the parent or any child tag.
 const tagTree = {
-  "Languages": ["C#", "Java", "Python", "Scala", "JavaScript", "Programming"],
+  "Languages": ["C", "C#", "Java", "Python", "Scala", "JavaScript", "Programming"],
   "Backend": ["APIs", "SCADA", "GIS", "Security", "Architecture"],
   "Frontend": ["Blazor", "Syncfusion", "Web", "UX"],
   "Data": ["Databases", "SQL", "Time series", "InfluxDB", "TimescaleDB"],
@@ -25,7 +25,7 @@ const content = {
     groups: [
       {
         title: "Semester 1",
-        lead: { title: "P1: A program that solves a problem", text: "First group project, with problem analysis and formulation.", tags: ["Teamwork"] },
+        lead: { title: "P1: A program that solves a problem", subtitle: "Administration in Associations", text: "A tool in C that helps an association organise and distribute practical tasks among its members. First group project, with problem analysis and formulation.", tags: ["Teamwork", "C"] },
         items: [
           { title: "Imperative Programming", text: "First semester programming foundations.", tags: ["Programming"] },
           { title: "The Theoretical Foundations of Computer Science", text: "Core theory of computation and discrete structures.", tags: ["Theory"] }
@@ -33,47 +33,47 @@ const content = {
       },
       {
         title: "Semester 2",
-        lead: { title: "P2: A larger program developed by a group", text: "Group software project.", tags: ["Teamwork"] },
+        lead: { title: "P2: A larger program developed by a group", subtitle: "Data Scraping of Rental Properties", text: "A tool for students to find rental apartments in Aalborg and compare prices with the surrounding area. A web scraper collected listings from several property portals into MongoDB, an API documented with OpenAPI served the data and statistics, and a web front end showed the apartments on a map. Three separate Node.js projects, tested with Jest. The statistics used mean, median, standard deviation and confidence intervals. Requirements were prioritised with MoSCoW in a Scrum-style process.", tags: ["Teamwork", "JavaScript", "Databases", "APIs", "Web"] },
         items: [
-          { title: "Algorithms and Data Structures", text: "Core algorithms, data structures and analysis.", tags: ["Algorithms"] },
+          { title: "Algorithms and Data Structures", text: "Sorting (quicksort, merge sort, heapsort, insertion, counting and radix sort), heaps and priority queues, hash tables, stacks, queues, linked lists and trees, analysed with asymptotic complexity.", tags: ["Algorithms"] },
           { title: "Internetworking and Web-Programming", text: "Networking and web development.", tags: ["Web"] },
           { title: "Probability Theory and Linear Algebra", text: "Mathematical foundations.", tags: ["Theory"] }
         ]
       },
       {
         title: "Semester 3",
-        lead: { title: "P3: The Aalborg Cable Park System", text: "A booking and member management system built as a well-structured application.", tags: ["Architecture", "Teamwork", "DevOps"] },
+        lead: { title: "P3: A well-structured application", subtitle: "A Booking and Member Management System for Aalborg Cable Park", text: "A group of 7 built a booking and member system for a wakeboarding club that had no reservation system for its paddle boards and used many separate tools. Requirements came from three stakeholder interviews and were prioritised with MoSCoW. The design used event tables, class diagrams and use cases, with MVC and the Observer pattern, and Balsamiq wireframes for each user role. Built in C# with Blazor Server and MySQL, with the Gmail API handling event-request mail, over 12 sprints and a dev-branch GitHub workflow. Tested with think-aloud usability tests plus unit and integration tests (NUnit, xUnit, bUnit) at over 99% code coverage. All must-have requirements and 4 of 7 should-haves were delivered.", tags: ["Architecture", "Teamwork", "DevOps", "C#", "Blazor", "Databases", "UX"] },
         items: [
           { title: "Object-Oriented Programming", text: "OO design and programming.", tags: ["Programming"] },
-          { title: "Systems Development", text: "Methods for developing software systems.", tags: ["Architecture"] },
-          { title: "Design and Evaluation of User Interfaces", text: "Designing and testing usable interfaces.", tags: ["UX"] }
+          { title: "Systems Development", text: "Modelling a system before building it: event tables, state diagrams for behaviour, class diagrams, and architectural design with criteria, components and processes.", tags: ["Architecture"] },
+          { title: "Design and Evaluation of User Interfaces", text: "Usability and how to test it, evaluation methods, envisionment and physical design, and how memory, attention and perception shape interface design.", tags: ["UX"] }
         ]
       },
       {
         title: "Semester 4",
-        lead: { title: "P4: Cagala, a card game language", text: "Designed and implemented a small programming language for card games.", tags: ["Language theory", "Games"] },
+        lead: { title: "P4: Design, Definition and Implementation of Programming Languages", subtitle: "Cagala, a card game language", text: "Designed and implemented Cagala, a domain-specific language for small turn-based card games. The question: how can a highly readable and writable language for easy card game development be designed and implemented? The compiler is written in Java with JFlex (scanner) and CUP (LALR(1) parser), builds an abstract syntax tree, checks scopes and types with the visitor pattern, and generates Java code. A game of War was written in Cagala to test it. 5 students, 16 sprints.", tags: ["Language theory", "Games", "Java", "Teamwork"] },
         items: [
-          { title: "Syntax and Semantics", text: "Formal language definition and meaning.", tags: ["Language theory"] },
-          { title: "Computer Architecture and Operating Systems", text: "How hardware, memory and the OS fit together.", tags: ["Systems"] },
-          { title: "Languages and Compilers", text: "Parsing, analysis and code generation.", tags: ["Language theory"] }
+          { title: "Syntax and Semantics", text: "Formal languages: finite automata (NFA to DFA), regular expressions, pumping lemmas, context-free grammars and Chomsky normal form, and small-step operational semantics.", tags: ["Language theory"] },
+          { title: "Computer Architecture and Operating Systems", text: "How programs run on hardware: integer representation, the binary representation of programs, instruction-level parallelism and compiler optimisations.", tags: ["Systems"] },
+          { title: "Languages and Compilers", text: "Building a compiler: lexical analysis, top-down and bottom-up parsing, context-free grammars, scopes and symbol tables, run-time organisation, heap allocation and garbage collection, and code generation.", tags: ["Language theory"] }
         ]
       },
       {
         title: "Semester 5",
-        lead: { title: "P5: Deep neural networks for image generation of cars", text: "Experimental data analysis and modelling, comparing generator and discriminator network sizes.", tags: ["Machine learning"] },
+        lead: { title: "P5: Experimental data analysis and machine learning", subtitle: "Synthetic data generation with GANs (car images)", text: "A six-student project on generating synthetic data with generative adversarial networks, using a public dataset of car pictures. Compared a plain GAN, a DCGAN, a conditional DCGAN and an Unrolled GAN, tested batch size and learning rate, and ran feature and colour experiments. Evaluated with FID, Inception Score and visual inspection. Implemented in Python with PyTorch. The feature experiment produced good images of under-represented labels.", tags: ["Machine learning", "Python", "Teamwork"] },
         items: [
-          { title: "Agile Software Engineering", text: "Agile process, teamwork and quality.", tags: ["Agile", "Architecture"] },
-          { title: "Machine Intelligence", text: "Foundations of machine learning and AI.", tags: ["Machine learning"] },
-          { title: "Database Systems", text: "Relational modelling, SQL and transactions.", tags: ["SQL", "Databases"] }
+          { title: "Agile Software Engineering", text: "Scrum and XP, risk management, requirements elicitation with user story mapping and personas, testing and review, configuration management and DevOps.", tags: ["Agile", "Architecture"] },
+          { title: "Machine Intelligence", text: "Problem solving as search, Bayesian networks (variable elimination) and clustering.", tags: ["Machine learning"] },
+          { title: "Database Systems", text: "ER modelling, normalisation (3NF, lossless decomposition), SQL, physical design and query optimisation, two-phase locking, ACID transactions and log-based recovery.", tags: ["SQL", "Databases"] }
         ]
       },
       {
         title: "Semester 6",
-        lead: { title: "P6: Rotational invariance in image classification networks", text: "Bachelor project on theory, tools and application.", tags: ["Machine learning"] },
+        lead: { title: "P6: Invariance in neural networks", text: "A four-student project on making image classifiers cope with rotated inputs. Tried polar-coordinate and cylinder representations, shuffling of feature maps, and sphere and Möbius-strip ideas, as custom layers on VGG-style networks in PyTorch, trained on MNIST and CIFAR. Written up as a short research article.", tags: ["Machine learning", "Python", "Research"] },
         items: [
-          { title: "Algorithms and Satisfiability", text: "Graph algorithms, dynamic programming and satisfiability.", tags: ["Algorithms"] },
-          { title: "Modeling and Verification", text: "Formal models of reactive systems and checking them.", tags: ["Formal methods"] },
-          { title: "Computability and Complexity", text: "What can be computed, and how efficiently.", tags: ["Theory", "Algorithms"] }
+          { title: "Algorithms and Satisfiability", text: "Greedy algorithms, all-pairs shortest paths with dynamic programming, external-memory and multithreaded algorithms, amortised analysis, and SAT solving (DPLL, clause learning, binary decision diagrams) with Z3 mini-projects.", tags: ["Algorithms"] },
+          { title: "Modeling and Verification", text: "Modelling reactive systems with CCS and timed automata, comparing them with bisimulation, and checking properties with Hennessy-Milner logic. Mini-projects applied this to concrete models.", tags: ["Formal methods"] },
+          { title: "Computability and Complexity", text: "What can and cannot be computed: deterministic and non-deterministic Turing machines, recognisable and decidable languages, reductions, and undecidable problems such as the halting problem.", tags: ["Theory", "Algorithms"] }
         ]
       }
     ],
@@ -93,33 +93,33 @@ const content = {
       {
         title: "Semester 1",
         items: [
-          { title: "Advanced Programming", text: "Functional programming, types and program design.", tags: ["Language theory", "Algorithms", "Scala"] },
-          { title: "Practical Concurrent and Parallel Programming", text: "Threads, locks, memory models and performance of parallel code.", tags: ["Concurrency", "Java"] },
-          { title: "Introduction to Machine Learning", text: "Supervised and unsupervised learning in practice.", tags: ["Machine learning", "Python"] },
-          { title: "Algorithm Design", text: "Design and analysis of efficient algorithms.", tags: ["Algorithms", "C#"] }
+          { title: "Advanced Programming", about: "Functional programming in Scala.", text: "Functional programming in Scala: algebraic data types, Option, lazy lists, the state monad, property-based testing, parser combinators, monads and monoids, and probabilistic programming. Weekly exercise sets, and a mini-project implementing tabular Q-learning (reinforcement learning) purely functionally, with property-based tests and a Cliff Walking agent.", tags: ["Language theory", "Algorithms", "Scala", "Machine learning"] },
+          { title: "Practical Concurrent and Parallel Programming", about: "Correct and efficient concurrent software, mainly in Java.", text: "Threads, locks and shared memory in Java: the Java Memory Model, atomicity, safety, liveness and deadlock, lock-free data structures with compare-and-swap, parallel streams and measuring performance. Weekly exercises, and exam programs such as a bounded buffer, a concurrent integer set and lock-free structures.", tags: ["Concurrency", "Java"] },
+          { title: "Introduction to Machine Learning", about: "The mathematics behind regression, classification and clustering.", text: "Regression and overfitting, data preprocessing, PCA and clustering (K-means, mean-shift, agglomerative) in Python. Mandatory assignments: a regression model estimating gaze direction from images, and PCA for shape generation.", tags: ["Machine learning", "Python"] },
+          { title: "Algorithm Design", about: "Solving hard problems with greedy, dynamic programming and flow techniques.", text: "Designing efficient algorithms: divide and conquer, dynamic programming and greedy interval scheduling, solved as C# programs for weekly problem sets (for example closest points, knapsack and interval scheduling).", tags: ["Algorithms", "Theory", "C#"] }
         ]
       },
       {
         title: "Semester 2",
         items: [
-          { title: "DevOps, Software Evolution and Software Maintenance", text: "CI/CD, containers, infrastructure as code and running a service in production.", tags: ["Docker", "CI/CD", "Terraform"] },
-          { title: "How to Make (Almost) Everything", text: "Hands-on digital fabrication and prototyping.", tags: ["Hardware", "Arduino", "Autodesk Fusion", "PrusaSlicer"] },
-          { title: "Internet of Things", text: "Embedded devices, low-power radio and sensor data.", tags: ["IoT", "Embedded", "Arduino"] },
-          { title: "Software Architecture", text: "Architectural styles, trade-offs and documenting designs.", tags: ["Architecture"] }
+          { title: "DevOps, Software Evolution and Software Maintenance", about: "Taking over and maintaining a live system.", text: "Group project ITU-MiniTwit: a microblogging app in Ruby with PostgreSQL, run like a real service. Infrastructure as code with Terraform on a cloud provider, Docker Compose and Docker Swarm with rolling updates, GitHub Actions CI/CD with linting, dependency audits and static analysis (SonarQube, CodeQL), and monitoring with Prometheus, Grafana and Loki, with alerts.", tags: ["Docker", "CI/CD", "Terraform", "Security"] },
+          { title: "How to Make (Almost) Everything", about: "Designing and building physical prototypes.", text: "Hands-on digital fabrication: circuits in Fritzing (voltage divider, H-bridge), 3D models in Autodesk Fusion, 3D printing prepared in PrusaSlicer, and a final remote-controlled ESP32 car with a Bluetooth gamepad, a DC motor on an H-bridge, a steering servo and a buzzer melody.", tags: ["Hardware", "Arduino", "Autodesk Fusion", "PrusaSlicer"] },
+          { title: "Internet of Things", about: "Designing end-to-end IoT systems.", text: "Embedded devices, LoRa and low-power networks, sensors, energy, security and data analytics. Arduino sketches in the exercises, and an individual exam report designing a wildlife and vehicle tracking platform: an ESP32 node with GPS and sensors sending over LoRaWAN, with AES-128 encryption and low-power operation.", tags: ["IoT", "Embedded", "Arduino"] },
+          { title: "Software Architecture", about: "Designing and recovering software architecture.", text: "Group prototype of a SmartFridge system in C# using the MVC and publish/subscribe styles, with tactics for reliability and maintainability. Individual report reconstructing the architecture of an existing project with nDepend and Structurizr dependency graphs and context diagrams.", tags: ["Architecture", "C#"] }
         ]
       },
       {
         title: "Semester 3",
-        lead: { title: "Research project", text: "Semester research project.", tags: ["Research"] },
+        lead: { title: "Research project: Formalizing Thread Safety in C#", subtitle: "A Comparative Adaptation of the Java Memory Model", text: "Written with a fellow student. Java has a formal memory model for reasoning about thread safety, while .NET specifies its model only through low-level rules in the ECMA-335 standard. The paper maps the Java Memory Model's ordering and visibility relations (program order, happens-before, data races) onto C# synchronisation primitives such as lock, volatile, Interlocked and memory barriers. It identifies a difference in how volatile works in Java and C#, introduces a \u201csynthetic volatile read\u201d using a full memory fence to close it, and proposes a definition of thread safety in C# that allows Java-style reasoning.", link: { label: "Read the report (PDF)", url: "reports/research-project-formalizing-thread-safety.pdf" }, tags: ["Research", "Concurrency", "Formal methods", "C#"] },
         items: [
-          { title: "Making Games", text: "Designed and built a game in a team and wrote a personal report.", tags: ["Games", "Teamwork", "Godot"] },
-          { title: "Data in the Wild: Wrangling and Visualising Data", text: "Collecting, cleaning and visualising real-world datasets.", tags: ["Data", "Python"] },
-          { title: "Teaching assistant: Practical Concurrent and Parallel Programming", text: "Led exercise sessions, supervised 6 groups (18 students), assessed mandatory assignments and gave structured oral feedback.", tags: ["Teaching", "Concurrency"] }
+          { title: "Making Games", about: "Making a game in an interdisciplinary team.", text: "Semester team project: a 2D side-scrolling platformer in Godot where a revolver cylinder holds different bullet types, with double jump, momentum movement and several enemy types. Role: programmer. Wrote the revolver loadout, firing and reload system with cooldowns and a reload display, and set up GitHub branching and GitHub Actions CI/CD. Also wrote a personal technical report.", tags: ["Games", "Teamwork", "Godot", "CI/CD"] },
+          { title: "Data in the Wild: Wrangling and Visualising Data", about: "Collecting, cleaning and visualising real-world data.", text: "Group report asking whether Netflix and Amazon Prime Video in the US show 'enshittification' patterns in prices, content availability and value for consumers, 2022 to 2026. Combined scraped price data, IMDb ratings and Google Play reviews. Reviews were annotated by topic and sentiment with a codebook and LLMs, validated against human labels, and everything was cleaned and analysed in Python.", tags: ["Data", "Python", "AI"] },
+          { title: "Teaching assistant: Practical Concurrent and Parallel Programming", text: "Ran weekly exercise sessions for six student groups (18 students), gave structured oral feedback on the weekly assignments, and assessed the bi-weekly mandatory assignments with written feedback explaining concurrency concepts such as data races and locks.", tags: ["Teaching", "Concurrency"] }
         ]
       },
       {
         title: "Semester 4",
-        lead: { title: "Master's thesis: thread safety in C# (with a fellow student)", text: "A Roslyn-based static analyzer that checks three class-level properties (encapsulation, safe publication and correct synchronization) against the C# memory model. Evaluated on .NET's concurrent collections and ten classes from open-source projects, reaching about 83% precision on the open-source set with under 10 seconds of analysis time.", tags: ["Concurrency", "Research", "Static analysis"] },
+        lead: { title: "Master's thesis: Thread Safety in C#", subtitle: "An Analysis of Class Level Thread Safety", text: "Written with a fellow student. C# has no clear, checkable guidance for designing thread-safe classes. The thesis adapts three class-level properties (encapsulation, safe publication and correct synchronization) to the C# memory model and turns them into rules in a Roslyn-based static analyzer. On eight classes from .NET's concurrent collections it reached about 51% precision, with false positives mostly from non-lexical locking and path-insensitive analysis. On ten classes from six open-source projects it reached about 83% precision, with perfect precision on six of the ten classes and real race conditions found. Analysis added less than 10 seconds, so it fits CI and IDE feedback. Low-level lock-free code needs data-flow and path-sensitive analysis.", link: { label: "Read the thesis (PDF)", url: "reports/master-thesis-thread-safety-csharp.pdf" }, tags: ["Concurrency", "Research", "Static analysis"] },
         items: [
           { title: "Tutor at ITU study start (Autumn 2026)", text: "Trained as a tutor and buddy to welcome new students: inclusive communities, planning activities and hosting events.", tags: ["Teaching", "Leadership"] }
         ]
@@ -236,9 +236,6 @@ const content = {
 
 const panel = document.getElementById("panel");
 const tabButtons = document.querySelectorAll(".tabs button");
-const filterBar = document.getElementById("filterBar");
-const activeTagLabel = document.getElementById("activeTag");
-const clearFilterButton = document.getElementById("clearFilter");
 const visualsHost = document.getElementById("visuals");
 
 const visualBuilders = {
@@ -256,6 +253,8 @@ let goToCard = null;
 let currentTab = "work";
 let currentVisualIndex = 0;
 let activeTag = null;
+let previousTab = "work";
+const tabLabels = { work: "Work", master: "Master", bachelor: "Bachelor", personal: "Personal" };
 let currentIndex = 0;
 
 const swipeDistanceInPixels = 50;
@@ -309,21 +308,22 @@ function tagsMatchFilter(cardTags, filterTag) {
 function createTagBrowser() {
   const browser = document.createElement("div");
   browser.className = "tag-browser";
-  const selectedParent = activeTag === null ? null : parentOfTag(activeTag);
+  const selectedParent = currentTab === "tag" && activeTag !== null ? parentOfTag(activeTag) : null;
 
   const parentRow = document.createElement("div");
   parentRow.className = "tag-row";
   const parentLabel = document.createElement("span");
   parentLabel.className = "tag-row-label";
-  parentLabel.textContent = "Filter by:";
+  parentLabel.textContent = "Find everything about:";
   parentRow.appendChild(parentLabel);
   for (const parentName of Object.keys(tagTree)) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "tag" + (parentName === selectedParent ? " on" : "");
     button.textContent = parentName;
+    button.title = "Collect every card about " + parentName + " in a new tab";
     button.addEventListener("click", function () {
-      setFilter(parentName === activeTag ? null : parentName);
+      openTagView(parentName);
     });
     parentRow.appendChild(button);
   }
@@ -341,8 +341,9 @@ function createTagBrowser() {
       button.type = "button";
       button.className = "tag" + (childTag === activeTag ? " on" : "");
       button.textContent = childTag;
+      button.title = "Collect every card tagged " + childTag + " in a new tab";
       button.addEventListener("click", function () {
-        setFilter(childTag === activeTag ? selectedParent : childTag);
+        openTagView(childTag === activeTag ? selectedParent : childTag);
       });
       childRow.appendChild(button);
     }
@@ -356,8 +357,9 @@ function createTagButton(tagName) {
   button.type = "button";
   button.className = "tag" + (tagName === activeTag ? " on" : "");
   button.textContent = tagName;
+  button.title = "Collect every card tagged " + tagName + " in a new tab";
   button.addEventListener("click", function () {
-    setFilter(tagName === activeTag ? null : tagName);
+    openTagView(tagName);
   });
   return button;
 }
@@ -369,6 +371,20 @@ function createCard(item) {
   const heading = document.createElement("h3");
   heading.textContent = item.title;
   card.appendChild(heading);
+
+  if (item.subtitle) {
+    const subtitle = document.createElement("p");
+    subtitle.className = "card-subtitle";
+    subtitle.textContent = item.subtitle;
+    card.appendChild(subtitle);
+  }
+
+  if (item.about) {
+    const about = document.createElement("p");
+    about.className = "card-about";
+    about.textContent = item.about;
+    card.appendChild(about);
+  }
 
   const paragraph = document.createElement("p");
   paragraph.textContent = item.text;
@@ -397,14 +413,12 @@ function createCard(item) {
   return card;
 }
 
-// Flattens the groups of a tab into one list of cards, applying the tag filter.
+// Flattens the groups of a tab into one list of cards.
 function buildDeck(tabContent) {
   const deck = [];
   for (const group of tabContent.groups) {
     for (const item of group.items) {
-      if (tagsMatchFilter(item.tags, activeTag)) {
-        deck.push({ kind: "item", groupTitle: group.title, title: item.title, item: item });
-      }
+      deck.push({ kind: "item", groupTitle: group.title, title: item.title, item: item });
     }
   }
   return deck;
@@ -471,20 +485,11 @@ function renderVisuals(tabContent) {
 }
 
 // Semester layout: one dropdown per semester, project card first, then the course cards.
-function itemMatchesFilter(item) {
-  return tagsMatchFilter(item.tags, activeTag);
-}
-
 function renderSemesters(tabContent) {
   let shownGroups = 0;
   for (const group of tabContent.groups) {
-    const matchingItems = [];
-    for (const item of group.items) {
-      if (itemMatchesFilter(item)) {
-        matchingItems.push(item);
-      }
-    }
-    const leadMatches = group.lead !== undefined && itemMatchesFilter(group.lead);
+    const matchingItems = group.items;
+    const leadMatches = group.lead !== undefined;
     if (matchingItems.length === 0 && !leadMatches) {
       continue;
     }
@@ -492,7 +497,7 @@ function renderSemesters(tabContent) {
 
     const details = document.createElement("details");
     details.className = "semester";
-    details.open = activeTag !== null || group.open === true;
+    details.open = group.open === true;
     const summary = document.createElement("summary");
     const summaryTitle = document.createElement("span");
     summaryTitle.className = "semester-name";
@@ -501,7 +506,7 @@ function renderSemesters(tabContent) {
     if (group.lead !== undefined) {
       const summaryProject = document.createElement("span");
       summaryProject.className = "semester-project";
-      summaryProject.textContent = group.lead.title;
+      summaryProject.textContent = group.lead.subtitle ? group.lead.title + " \u2013 " + group.lead.subtitle : group.lead.title;
       summary.appendChild(summaryProject);
     }
     details.appendChild(summary);
@@ -526,9 +531,104 @@ function renderSemesters(tabContent) {
   }
 }
 
+// Marks the selected tab and shows the Tag tab only while a tag is chosen.
+function updateTabButtons() {
+  for (const button of tabButtons) {
+    if (button.dataset.tab === "tag") {
+      button.hidden = activeTag === null;
+      button.textContent = activeTag === null ? "" : "Tag: " + activeTag;
+    }
+    const isSelected = button.dataset.tab === currentTab;
+    button.setAttribute("aria-selected", isSelected ? "true" : "false");
+    button.tabIndex = isSelected ? 0 : -1;
+  }
+  panel.setAttribute("aria-labelledby", "tab-" + currentTab);
+}
+
+// The Tag tab: every card from every tab that carries the chosen tag (or, for a group, any tag in it).
+function renderTagView() {
+  visualsHost.innerHTML = "";
+  const matchesByTab = [];
+  let totalCount = 0;
+  for (const tabName of Object.keys(tabLabels)) {
+    const matches = [];
+    for (const group of content[tabName].groups) {
+      const cards = [];
+      if (group.lead !== undefined) {
+        cards.push(group.lead);
+      }
+      for (const item of group.items) {
+        cards.push(item);
+      }
+      for (const card of cards) {
+        if (tagsMatchFilter(card.tags, activeTag)) {
+          matches.push({ groupTitle: group.title, item: card });
+        }
+      }
+    }
+    totalCount += matches.length;
+    matchesByTab.push({ tabName: tabName, matches: matches });
+  }
+
+  const intro = document.createElement("p");
+  intro.className = "intro";
+  intro.textContent = "Everything on this page about \u201c" + activeTag + "\u201d, collected from all tabs (" + totalCount + (totalCount === 1 ? " card" : " cards") + ").";
+  panel.appendChild(intro);
+
+  const closeButton = document.createElement("button");
+  closeButton.type = "button";
+  closeButton.className = "nav";
+  closeButton.textContent = "Close this tag tab";
+  closeButton.addEventListener("click", closeTagView);
+  panel.appendChild(closeButton);
+  panel.appendChild(createTagBrowser());
+
+  if (totalCount === 0) {
+    const emptyMessage = document.createElement("p");
+    emptyMessage.textContent = "Nothing is tagged with that yet.";
+    panel.appendChild(emptyMessage);
+    return;
+  }
+  for (const entry of matchesByTab) {
+    if (entry.matches.length === 0) {
+      continue;
+    }
+    const heading = document.createElement("h2");
+    heading.className = "group";
+    heading.textContent = tabLabels[entry.tabName] + " (" + entry.matches.length + ")";
+    panel.appendChild(heading);
+    for (const match of entry.matches) {
+      const origin = document.createElement("div");
+      origin.className = "card-origin";
+      origin.textContent = tabLabels[entry.tabName] + " \u00b7 " + match.groupTitle;
+      panel.appendChild(origin);
+      panel.appendChild(createCard(match.item));
+    }
+  }
+}
+
+function openTagView(tagName) {
+  if (currentTab !== "tag") {
+    previousTab = currentTab;
+  }
+  activeTag = tagName;
+  setTab("tag");
+  document.querySelector(".tabs").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function closeTagView() {
+  activeTag = null;
+  setTab(previousTab);
+}
+
 function render() {
   panel.innerHTML = "";
   goToCard = null;
+  updateTabButtons();
+  if (currentTab === "tag") {
+    renderTagView();
+    return;
+  }
   const tabContent = content[currentTab];
   const deck = buildDeck(tabContent);
   renderVisuals(tabContent);
@@ -538,15 +638,6 @@ function render() {
   intro.textContent = tabContent.intro;
   panel.appendChild(intro);
   panel.appendChild(createTagBrowser());
-
-  for (const button of tabButtons) {
-    const isSelected = button.dataset.tab === currentTab;
-    button.setAttribute("aria-selected", isSelected ? "true" : "false");
-    button.tabIndex = isSelected ? 0 : -1;
-  }
-  panel.setAttribute("aria-labelledby", "tab-" + currentTab);
-  filterBar.hidden = activeTag === null;
-  activeTagLabel.textContent = activeTag === null ? "" : activeTag;
 
   if (tabContent.layout === "semesters") {
     renderSemesters(tabContent);
@@ -701,7 +792,6 @@ function render() {
 
 // Clicking a bar in the timeline opens the matching tab (and card), then scrolls down to it.
 function openFromTimeline(tabName, cardIndex, semesterTitle) {
-  activeTag = null;
   setTab(tabName);
   if (semesterTitle !== undefined) {
     const semesterBoxes = document.querySelectorAll("details.semester");
@@ -721,12 +811,6 @@ function openFromTimeline(tabName, cardIndex, semesterTitle) {
   tabBar.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-function setFilter(tagName) {
-  activeTag = tagName;
-  currentIndex = 0;
-  render();
-}
-
 function setTab(tabName) {
   currentTab = tabName;
   currentVisualIndex = 0;
@@ -740,9 +824,6 @@ for (const button of tabButtons) {
     setTab(button.dataset.tab);
   });
 }
-clearFilterButton.addEventListener("click", function () {
-  setFilter(null);
-});
 
 // Left and right arrow keys move through the cards from anywhere on the page.
 document.addEventListener("keydown", function (event) {

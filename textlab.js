@@ -28,12 +28,18 @@ function createTextLab() {
   learnPanel.className = "nn-panel tx-panel";
   const predictPanel = document.createElement("div");
   predictPanel.className = "nn-panel tx-panel";
-  const caption = document.createElement("figcaption");
+  const caption = document.createElement("p");
+  caption.className = "tl-note";
+  const moreDetails = document.createElement("details");
+  moreDetails.className = "il-more";
+  const moreSummary = document.createElement("summary");
+  moreSummary.textContent = "How does this work? (optional)";
+  moreDetails.appendChild(moreSummary);
   caption.textContent = "This is a language model in miniature. Real ones (the kind behind chatbots) work on the same idea: split text into tokens, give each token an id, turn each id into a long list of learned numbers, and predict the next token. The differences are scale (billions of numbers instead of a few hundred), longer context (they read the whole text so far, not only the last word, using an attention mechanism) and tokens that are often pieces of words.";
 
   // ---- Panel 1: type a sentence and see the tokens and their ids ----
   const inputHeading = document.createElement("h4");
-  inputHeading.textContent = "1. Type a sentence: words become ids";
+  inputHeading.textContent = "Type a sentence";
   const inputField = document.createElement("input");
   inputField.type = "text";
   inputField.className = "tx-input";
@@ -82,16 +88,15 @@ function createTextLab() {
       tokensNote.textContent = "Type something above. Only letters and full stops are kept.";
       return;
     }
-    tokensNote.textContent = "The model only knows " + (vocabulary.words.length - 1) + " words from its small training text, so other words become id 0 (unknown). " +
-      (unknownCount > 0 ? unknownCount + " of yours " + (unknownCount === 1 ? "is" : "are") + " unknown here. " : "") +
-      "Try: the dog ate the cheese . Real systems use a vocabulary of tens of thousands of tokens.";
+    tokensNote.textContent = "Each word becomes a token with an id number below it. Try: the dog ate the cheese ." +
+      (unknownCount > 0 ? " Words marked ? are unknown to this small model." : "");
   }
 
   // ---- Panel 2: ids become numbers (a small map of the learned numbers) ----
   function renderNumbersPanel() {
     numbersPanel.textContent = "";
     const heading = document.createElement("h4");
-    heading.textContent = "2. Each id gets two learned numbers (its position on this map)";
+    heading.textContent = "Each id gets two learned numbers (its position on this map)";
     numbersPanel.appendChild(heading);
 
     const mapWidth = 360;
@@ -189,7 +194,7 @@ function createTextLab() {
   function renderLearnPanel() {
     learnPanel.textContent = "";
     const heading = document.createElement("h4");
-    heading.textContent = "3. How it learns: one word pair at a time";
+    heading.textContent = "How it learns: one word pair at a time";
     learnPanel.appendChild(heading);
 
     const explain = document.createElement("p");
@@ -270,11 +275,11 @@ function createTextLab() {
     }
     const loss = textMeanLoss(model, trainingPairs);
     if (loss > 1.6) {
-      message = "Still guessing: the probabilities are close to equal.";
+      message = "Still guessing. Keep training.";
     } else if (loss > 1.1) {
-      message = "Learning: some words are already clearly more likely than others.";
+      message = "Getting better. Keep training.";
     } else {
-      message = "Trained. It cannot get much lower, because a word like the can be followed by many different words, and this model only looks at one word back.";
+      message = "Trained. Try other sentences and press Write on.";
     }
   }
 
@@ -297,21 +302,20 @@ function createTextLab() {
   function renderPredictPanel() {
     predictPanel.textContent = "";
     const heading = document.createElement("h4");
-    heading.textContent = "4. Predict the next word";
+    heading.textContent = "Predict the next word";
     predictPanel.appendChild(heading);
 
     const explain = document.createElement("p");
     explain.className = "tl-note";
-    explain.innerHTML = "The model reads the numbers of the <strong>last</strong> word you typed and gives every word in its vocabulary a probability of coming next. It trains on " +
-      textTrainingSentences.length + " short sentences (" + trainingPairs.length + " word pairs).";
+    explain.innerHTML = "<strong>Press Train 200 rounds.</strong> The bars then show which word the model expects after the <strong>last</strong> word you typed. Press Write on to let it continue your sentence.";
     predictPanel.appendChild(explain);
 
     const buttonBar = document.createElement("div");
     buttonBar.className = "ts-bar";
-    function addButton(label, onClick) {
+    function addButton(label, onClick, isPrimary) {
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "nav";
+      button.className = isPrimary === true ? "nav nav-primary" : "nav";
       button.textContent = label;
       button.addEventListener("click", onClick);
       buttonBar.appendChild(button);
@@ -325,7 +329,7 @@ function createTextLab() {
       trainEpochs(200);
       renderNumbersPanel();
       renderPredictPanel();
-    });
+    }, true);
     addButton("Reset", function () {
       model = textCreateModel(vocabulary.words.length, 5);
       generatedText = "";
@@ -400,10 +404,11 @@ function createTextLab() {
   renderNumbersPanel();
   renderLearnPanel();
   renderPredictPanel();
+  moreDetails.appendChild(numbersPanel);
+  moreDetails.appendChild(learnPanel);
+  moreDetails.appendChild(caption);
   figure.appendChild(inputPanel);
-  figure.appendChild(numbersPanel);
-  figure.appendChild(learnPanel);
   figure.appendChild(predictPanel);
-  figure.appendChild(caption);
+  figure.appendChild(moreDetails);
   return figure;
 }

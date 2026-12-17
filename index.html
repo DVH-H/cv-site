@@ -17,17 +17,24 @@
   <div id="timelineHost" class="visuals timeline-host"></div>
 
   <main>
+    <aside class="howto" aria-label="How to use this page">
+      <strong>How to use this page</strong>
+      <ul>
+        <li>Click a bar in the timeline above to jump to that part of the CV.</li>
+        <li>Open a semester (Master and Bachelor) by clicking its row.</li>
+        <li>On Work, flip through the cards with Previous and Next, or the left and right arrow keys.</li>
+        <li>Click any tag (the small blue labels) to collect everything about it in a new tab. Nothing is hidden: your other tabs stay as they were.</li>
+        <li>Under Bachelor there are small interactive demos you can play with.</li>
+      </ul>
+    </aside>
+
     <div class="tabs" role="tablist" aria-label="CV sections">
       <button role="tab" id="tab-work" aria-controls="panel" data-tab="work">Work</button>
       <button role="tab" id="tab-master" aria-controls="panel" data-tab="master">Master</button>
       <button role="tab" id="tab-bachelor" aria-controls="panel" data-tab="bachelor">Bachelor</button>
       <button role="tab" id="tab-personal" aria-controls="panel" data-tab="personal">Personal</button>
+      <button role="tab" id="tab-tag" aria-controls="panel" data-tab="tag" hidden></button>
     </div>
-
-    <p class="filter-bar" id="filterBar" hidden>
-      Showing items tagged <strong id="activeTag"></strong>
-      <button id="clearFilter" type="button">Clear</button>
-    </p>
 
     <section id="panel" role="tabpanel" tabindex="0"></section>
   </main>

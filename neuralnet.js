@@ -283,7 +283,19 @@ function createNeuralNetLab() {
   networkPanel.className = "nn-panel nn-network";
   const trainPanel = document.createElement("div");
   trainPanel.className = "nn-panel nn-train";
-  const caption = document.createElement("figcaption");
+  const caption = document.createElement("p");
+  caption.className = "tl-note";
+  const moreDetails = document.createElement("details");
+  moreDetails.className = "il-more";
+  const moreSummary = document.createElement("summary");
+  moreSummary.textContent = "How does this work, and more experiments? (optional)";
+  moreDetails.appendChild(moreSummary);
+  const readNote = document.createElement("p");
+  readNote.className = "tl-note";
+  readNote.textContent = "How to read it: each pixel becomes a 0 or a 1, so 25 numbers go in. Weights turn them into 10 hidden neurons and then into a probability per label. Line thickness is the weight (blue positive, red negative). One epoch is one pass over all the training shapes. Train 1 epoch goes one pass at a time, and Reset weights starts over.";
+  moreDetails.appendChild(readNote);
+  const moreHost = document.createElement("div");
+  moreDetails.appendChild(moreHost);
 
   function runEpoch() {
     const examples = [];
@@ -360,11 +372,11 @@ function createNeuralNetLab() {
   function renderInputPanel() {
     inputPanel.textContent = "";
     const heading = document.createElement("h4");
-    heading.textContent = "1. Parse the data";
+    heading.textContent = "Draw a shape";
     inputPanel.appendChild(heading);
     const hint = document.createElement("p");
     hint.className = "tl-note";
-    hint.textContent = "Click pixels to draw. Each pixel becomes a 0 or a 1: 25 numbers go in.";
+    hint.textContent = "Click pixels to draw, or press a preset. The network guesses what it is.";
     inputPanel.appendChild(hint);
 
     const gridElement = document.createElement("div");
@@ -481,22 +493,28 @@ function createNeuralNetLab() {
     svg += '<text class="nn-col" x="' + outputX + '" y="' + (height - 4) + '" text-anchor="middle">output: label</text>';
     svg += "</svg>";
 
-    networkPanel.innerHTML = "<h4>2. Forward pass: weights turn pixels into an answer</h4>" + svg +
-      '<p class="tl-note">Line thickness is the weight (blue positive, red negative). The answer is the label with the highest probability: <strong>' + nnLabels[predictedIndex] + "</strong>.</p>";
+    networkPanel.innerHTML = "<h4>The network's guess</h4>" + svg +
+      '<p class="tl-note">It guesses: <strong>' + nnLabels[predictedIndex] + "</strong></p>";
   }
 
   function renderTrainPanel() {
     trainPanel.textContent = "";
     const heading = document.createElement("h4");
-    heading.textContent = "3. Loss, then 4. adjust the weights";
+    heading.textContent = "Train it";
+    moreHost.textContent = "";
     trainPanel.appendChild(heading);
+
+    const howTo = document.createElement("p");
+    howTo.className = "nn-howto";
+    howTo.innerHTML = "<strong>Press Train 20 epochs</strong> and watch the loss fall and the accuracy rise. Then draw a shape above and see if it guesses right.";
+    trainPanel.appendChild(howTo);
 
     const buttonBar = document.createElement("div");
     buttonBar.className = "ts-bar";
-    function addButton(label, onClick) {
+    function addButton(label, onClick, isPrimary) {
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "nav";
+      button.className = isPrimary === true ? "nav nav-primary" : "nav";
       button.textContent = label;
       button.addEventListener("click", onClick);
       buttonBar.appendChild(button);
@@ -508,7 +526,7 @@ function createNeuralNetLab() {
     addButton("Train 20 epochs", function () {
       trainEpochs(20);
       render();
-    });
+    }, true);
     addButton("Reset weights", function () {
       resetNetwork();
       render();
@@ -527,7 +545,7 @@ function createNeuralNetLab() {
     });
     augmentLabel.appendChild(augmentBox);
     augmentLabel.appendChild(document.createTextNode(" Also train on rotated copies (data augmentation)"));
-    trainPanel.appendChild(augmentLabel);
+    moreHost.appendChild(augmentLabel);
 
     const memoriseLabel = document.createElement("label");
     memoriseLabel.className = "nn-check";
@@ -542,7 +560,7 @@ function createNeuralNetLab() {
     });
     memoriseLabel.appendChild(memoriseBox);
     memoriseLabel.appendChild(document.createTextNode(" Overfitting demo: train on only 12 shapes"));
-    trainPanel.appendChild(memoriseLabel);
+    moreHost.appendChild(memoriseLabel);
 
     const uprightAccuracy = nnAccuracy(network, testSets.upright);
     const rotatedAccuracy = nnAccuracy(network, testSets.rotated);
@@ -622,7 +640,7 @@ function createNeuralNetLab() {
       render();
     });
     teachRow.appendChild(teachButton);
-    trainPanel.appendChild(teachRow);
+    moreHost.appendChild(teachRow);
 
     const status = document.createElement("p");
     status.className = "tl-note";
@@ -637,13 +655,14 @@ function createNeuralNetLab() {
     renderTrainPanel();
   }
 
-  caption.textContent = "5. The answer is a probability per label. A CNN swaps these dense weights for small shared filters that slide over the image, so a pattern is found wherever it sits (you can watch that window move in the picture lab below). A GAN uses the same ingredients twice: a generator network makes images from noise, and a discriminator network (a classifier like this one) tries to tell real from fake, each trained against the other.";
+  caption.textContent = "The answer is a probability per label. A CNN swaps these dense weights for small shared filters that slide over the image, so a pattern is found wherever it sits (you can watch that window move in the picture lab below). A GAN uses the same ingredients twice: a generator network makes images from noise, and a discriminator network (a classifier like this one) tries to tell real from fake, each trained against the other.";
 
   topRow.appendChild(inputPanel);
   topRow.appendChild(networkPanel);
   figure.appendChild(topRow);
+  moreDetails.appendChild(caption);
   figure.appendChild(trainPanel);
-  figure.appendChild(caption);
+  figure.appendChild(moreDetails);
   render();
   return figure;
 }

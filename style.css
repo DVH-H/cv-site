@@ -345,3 +345,27 @@ footer { max-width: 860px; margin: 0 auto; padding: 20px; color: var(--muted); f
 .tag-browser { margin: 0 0 18px; }
 .tag-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
 .tag-row-label { font-size: .85rem; color: var(--muted); margin-right: 4px; }
+
+/* Tag tab */
+.card-origin { font-size: .8rem; color: var(--muted); margin: 14px 0 -4px; }
+.tabs button[hidden] { display: none; }
+.tag { cursor: pointer; }
+.tag:hover { background: var(--accent); color: var(--bg); }
+
+/* Clearer primary buttons and optional explanations */
+.nav-primary { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.nn-howto { margin: 0 0 8px; font-size: .9rem; color: var(--muted); }
+.il-more { margin-top: 12px; border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; }
+.il-more > summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.il-more[open] > summary { margin-bottom: 10px; }
+
+/* How-to panel and clearer click targets */
+.howto { background: var(--accent-soft); border: 1px solid var(--border); border-radius: 10px; padding: 10px 16px; margin: 0 0 16px; font-size: .92rem; }
+.howto ul { margin: 6px 0 0; padding-left: 20px; }
+.howto li { margin: 2px 0; }
+.semester > summary::before { content: "\25B6"; font-size: .7rem; color: var(--accent); margin-right: 8px; display: inline-block; transition: transform .15s; align-self: center; }
+.semester[open] > summary::before { transform: rotate(90deg); }
+.semester > summary:hover { color: var(--accent); }
+
+.card-subtitle { margin: -4px 0 8px; font-weight: 600; color: var(--accent, #0b6b8a); }
+.card-about { color: var(--muted, #5b6573); font-style: italic; }
