@@ -1,7 +1,6 @@
 // Content for the three tabs. Edit here; the page renders it.
 // Items marked "check" in the hand-off notes still need to be confirmed by the owner.
 const profileLinks = [
-  { label: "GitHub", url: "https://github.com/DVH-H" },
   { label: "LinkedIn", url: "https://www.linkedin.com/in/dvh-h/" }
 ];
 

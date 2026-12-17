@@ -7,7 +7,7 @@ A small interactive CV site: a timeline, tabs for **Work**, **Master**, **Bachel
 ## What you are looking at
 
 - Click a bar in the timeline, or open a semester, to see what I worked on.
-- Click any tag to collect every card about it in a new tab. Nothing is hidden in the other tabs.
+- Click any tag to collect every card about it in a new tab.
 - The labs under the Bachelor tab are playable first; the explanations are tucked away under "How does this work?".
 - The Master thesis and research project reports are linked from their cards (also in `reports/`).
 

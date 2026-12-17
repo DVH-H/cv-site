@@ -369,3 +369,8 @@ footer { max-width: 860px; margin: 0 auto; padding: 20px; color: var(--muted); f
 
 .card-subtitle { margin: -4px 0 8px; font-weight: 600; color: var(--accent, #0b6b8a); }
 .card-about { color: var(--muted, #5b6573); font-style: italic; }
+
+/* Personal motto under the tagline */
+.motto { margin: 4px 0 16px; padding: 4px 0 4px 16px; border-left: 3px solid var(--accent, #0b6b8a); max-width: 860px; }
+.motto-line { margin: 0 0 4px; font-size: 1.2rem; font-weight: 600; font-style: italic; }
+.motto-note { margin: 0; color: var(--muted, #5b6573); }
